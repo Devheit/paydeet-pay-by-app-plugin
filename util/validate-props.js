@@ -11,8 +11,18 @@ function validateMainProps(props) {
     isTesting: validateTestMode,
   };
 
+  const optionalProps = {
+    callbackUrl: validateUrl,
+  };
+
   for (const key in expectedProps) {
     if (props[key] === undefined || !expectedProps[key](props[key])) {
+      return { key, isValid: false };
+    }
+  }
+
+  for (const key in optionalProps) {
+    if (props[key] !== undefined && !optionalProps[key](props[key])) {
       return { key, isValid: false };
     }
   }
@@ -44,4 +54,17 @@ function validateTestMode(isTestMode) {
   }
   return true;
 }
+
+function validateUrl(url) {
+  if (!validateString(url)) {
+    return false;
+  }
+  try {
+    new URL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default validateMainProps;

@@ -32,7 +32,7 @@ const response = await PaydeetPlugin.checkout({
   businessId: 'your-business-id',
 });
 
-// response: { success: boolean, message: string, callbackUrl: null }
+// response: { success: boolean, message: string, callbackUrl: string | null }
 ```
 
 ### Using the Widget Directly
@@ -84,6 +84,7 @@ await PaydeetPlugin.checkout({
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `isTesting` | boolean | `false` | When `true`, routes requests to the staging environment |
+| `callbackUrl` | string | `null` | A valid URL passed to the checkout app and returned in the checkout response |
 
 ### Widget-Only Props
 
@@ -103,7 +104,7 @@ The `checkout()` method returns a promise that resolves to:
 {
   success: boolean;
   message: string;
-  callbackUrl: null;
+  callbackUrl: string | null; // the callbackUrl prop you passed, or null
 }
 ```
 

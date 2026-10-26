@@ -19,13 +19,14 @@ export interface CheckoutProps {
   apiKey: string;
   currency: CurrencyCode;
   businessId: string;
-  isTesting?: boolean = false;
+  isTesting?: boolean;
+  callbackUrl?: string;
 }
 
 export interface CheckoutResponse {
   success: boolean;
   message: string;
-  callbackUrl: null;
+  callbackUrl: string | null;
 }
 
 export interface WidgetProps extends CheckoutProps {

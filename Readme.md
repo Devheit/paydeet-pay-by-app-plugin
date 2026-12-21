@@ -26,7 +26,7 @@ import PaydeetPlugin from '@devheit/paydeet-pay-by-app-plugin';
 
 // Initialize checkout
 const response = await PaydeetPlugin.checkout({
-  amount: 1000, // Amount in cents
+  amount: 1000, // 1000 = $1,000.00 (major units, not cents)
   apiKey: 'your-api-key',
   currency: 'USD',
   businessId: 'your-business-id',
@@ -74,7 +74,7 @@ await PaydeetPlugin.checkout({
 
 | Prop | Type | Description |
 |------|------|-------------|
-| `amount` | number | The payment amount in cents |
+| `amount` | number | The payment amount in major currency units, not cents: `19.99` means $19.99 |
 | `apiKey` | string | Your unique API key identifier |
 | `currency` | string | A currency that matches the keys in [this list of currencies](https://gist.github.com/ksafranski/2973986) |
 | `businessId` | string | Your unique business identifier |

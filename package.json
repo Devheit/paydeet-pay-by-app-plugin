@@ -1,6 +1,6 @@
 {
   "name": "@devheit/paydeet-pay-by-app-plugin",
-"version": "0.0.21",
+  "version": "0.0.22",
   "type": "module",
   "repository": {
     "type": "git",
@@ -15,7 +15,7 @@
     "vite": "^5.4.10"
   },
   "dependencies": {
-    "@krakenjs/zoid": "^10.3.3"
+    "@krakenjs/zoid": "10.4.0"
   },
   "description": "A JavaScript plugin that enables seamless integration of [Paydeet's](https://www.paydeet.com/) pay-by-app checkout experience into your web application.",
   "bugs": {
@@ -24,6 +24,15 @@
   "homepage": "https://github.com/Devheit/paydeet-pay-by-app-plugin#readme",
   "main": "index.js",
   "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "style.css",
+    "const",
+    "data",
+    "lib",
+    "util"
+  ],
   "directories": {
     "lib": "lib"
   },
